@@ -1,0 +1,13 @@
+structlog
+langchain_google_genai
+langchain_groq
+dotenv
+langgraph
+jinja2
+langchain_community
+python-docx
+passlib
+fastapi
+uvicorn
+python-multipart
+bcrypt

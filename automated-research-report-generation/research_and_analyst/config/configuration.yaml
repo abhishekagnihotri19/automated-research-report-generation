@@ -1,0 +1,24 @@
+astra_db:
+  collection_name: "research_data"
+
+embedding_model:
+  provider: "google"
+  model_name: "gemini-embedding-2-preview"
+
+llm:
+  groq:
+    provider: "groq"
+    model_name: "llama-3.1-8b-instant"
+    temperature: 0
+    max_output_token: 512
+
+  google:
+    provider: "google"
+    model_name: "gemini-2.0-flash"
+    temperature: 0
+    max_token: 2048
+
+retriver:
+  top_k: 4
+
+    

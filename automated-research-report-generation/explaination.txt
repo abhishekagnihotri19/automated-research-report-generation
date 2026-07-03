@@ -1,0 +1,67 @@
+Defining Prompt and its Function
+1. create_analyst_prompt : def create_analyst(self, state: GeneralAnalystState) : report_generator_workflow.py
+
+2. ANALYST_ASK_QUESTION  : def _generate_question(self, state:InterviewState): interview_workflow.py
+
+3. GENERATE_SEARCH_QUERY : def _search_web(self, state:InterviewState): interview_workflow.py
+
+4. GENERATE_ANSWER :  def _generate_answer(self, state:InterviewState) :  interview_workflow.py
+
+5. WRITE_SECTION :  def _write_section(self, state: InterviewState): interview_workflow.py
+
+6. REPORT_WRITER_INSTRUCTIONS: def write_report(self, state:ResearchGraphState): report_generator_workflow.py
+
+7. INTRO_CONCLUSION_INSTRUCTIONS : def write_introduction(self, state: ResearchGraphState): &  def write_conclusion(self, state: ResearchGraphState)
+# Note: Both function i.e( def write_introduction and  def write_conclusion) consume this  "INTRO_CONCLUSION_INSTRUCTIONS" prompt,
+  only difference in function is differemt HumanMessage during invoking of LLM
+
+
+  Define Function use for utility without Prompt:
+ 1. def human_feedback(self): report_generator_workflow.py
+
+ 2. def finalized_report(self, state: ResearchGraphState): report_generator_workflow.py
+
+ 3. def save_report(self,final_reported:str,topic:str, format:str="docx"): report_generator_workflow.py
+
+ 4. def _save_as_docx(self, text: str, file_path: str) : report_generator_workflow.py
+
+ 5. def _save_as_pdf(self, text: str, file_path: str):  report_generator_workflow.py
+
+6.  def _save_interview(self, state:InterviewState): interview_workflow.py   (Use: get_buffer_string(messages))
+
+
+# graph.stream()  (report_service.py)
+# graph.stream() = coffee brewing process  
+# Simple Real-World Analogy ::: Each stage produces updates::::
+Grinding beans...
+Heating water...
+Brewing coffee...
+Pouring coffee...
+# The loop:
+for _ in coffee_machine:
+    pass
+# pass ::: means: "Start the machine and wait until it's done, but I don't need updates about each step."
+
+# Without the loop: coffee_machine ....the machine never starts.
+# One-line summary:::graph.stream()>>>"Execute the entire LangGraph workflow, ignore all intermediate outputs, and wait until completion."
+
+
+#report_service.py
+start_report_generation()
+        │
+        ├── thread_id = "abc-123"
+        ├── config = {"configurable": {"thread_id": "abc-123"}}
+        └── graph.stream(...)
+                     │
+                     ▼
+            State saved in MemorySaver
+
+
+submit_feedback()
+        │
+        ├── thread_id = "abc-123"
+        ├── config = {"configurable": {"thread_id": "abc-123"}}
+        └── graph.update_state(...)
+                     │
+                     ▼
+          Existing state is loaded

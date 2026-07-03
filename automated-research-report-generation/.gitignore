@@ -1,0 +1,28 @@
+
+
+
+# Logs
+logs/
+
+# Generated reports
+generated_report/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment
+.env
+
+# OS files
+.DS_Store
+
+# Editor
+.vscode/
+
+# Lock files (optional)
+uv.lock
+
+# Python version
+.python-version
